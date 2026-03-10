@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/avaliar.css">
+  <title>Avaliar Atendimento - Cliente</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <h1><a class="brand-link" href="index.html">Meu Técnico</a></h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Usuário</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-cliente.html">Meus Chamados</a></li>
+        <li><a href="abrir-chamado.html">Abrir Chamado</a></li>
+        <li><a href="perfil-cliente.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashboard-content">
+
+      <!-- TOPO -->
+      <div class="content-header">
+        <div>
+          <h2>Avaliar Atendimento</h2>
+          <p class="subtitle">Sua avaliação ajuda a manter a plataforma mais segura e confiável.</p>
+        </div>
+
+        <div class="header-actions">
+          <a href="acompanhar-chamado.html" class="btn-outline">Voltar</a>
+          <a href="dashboard-cliente.html" class="btn-primary">Finalizar</a>
+        </div>
+      </div>
+
+      <!-- RESUMO -->
+      <section class="detail-card">
+        <div class="detail-top">
+          <div>
+            <h3>Troca de Tela - iPhone 15</h3>
+            <p class="muted">Chamado #MTG-0001 • Técnico: João Silva • Local: São Paulo - SP</p>
+          </div>
+          <span class="status finalizado">Finalizado</span>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-box">
+            <h4>Categoria</h4>
+            <p>Smartphone</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Urgência</h4>
+            <p>Alta</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Modalidade</h4>
+            <p>Em domicílio</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Finalizado em</h4>
+            <p>22/02/2026</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Boas práticas:</strong> descreva sua experiência com clareza, sem expor dados sensíveis (endereço completo, documentos, etc.).
+        </div>
+      </section>
+
+      <!-- AVALIAÇÃO -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Avaliação geral</h3>
+          <p class="muted">Selecione uma nota e conte como foi a experiência.</p>
+        </div>
+
+        <form id="formAvaliacao" class="avaliacao-form">
+
+          <!-- ESTRELAS -->
+          <div class="rating-row">
+            <div class="rating-label">
+              <label>Nota geral</label>
+              <span class="hint">1 = ruim • 5 = excelente</span>
+            </div>
+
+            <div class="stars" aria-label="Nota geral por estrelas">
+              <input type="radio" name="notaGeral" id="g5" value="5">
+              <label for="g5" title="5 estrelas">★</label>
+
+              <input type="radio" name="notaGeral" id="g4" value="4">
+              <label for="g4" title="4 estrelas">★</label>
+
+              <input type="radio" name="notaGeral" id="g3" value="3">
+              <label for="g3" title="3 estrelas">★</label>
+
+              <input type="radio" name="notaGeral" id="g2" value="2">
+              <label for="g2" title="2 estrelas">★</label>
+
+              <input type="radio" name="notaGeral" id="g1" value="1">
+              <label for="g1" title="1 estrela">★</label>
+            </div>
+          </div>
+
+          <!-- CRITÉRIOS -->
+          <div class="section-title compact">
+            <h3>Critérios</h3>
+            <p class="muted">Avalie pontos importantes do atendimento.</p>
+          </div>
+
+          <div class="criteria-grid">
+
+            <div class="criteria-card">
+              <div class="criteria-top">
+                <strong>Pontualidade</strong>
+                <span class="muted small">Chegou no horário combinado</span>
+              </div>
+              <div class="select-wrap">
+                <select id="pontualidade" required>
+                  <option value="">Selecione</option>
+                  <option>Excelente</option>
+                  <option>Boa</option>
+                  <option>Regular</option>
+                  <option>Ruim</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="criteria-card">
+              <div class="criteria-top">
+                <strong>Comunicação</strong>
+                <span class="muted small">Explicou bem o problema e o processo</span>
+              </div>
+              <div class="select-wrap">
+                <select id="comunicacao" required>
+                  <option value="">Selecione</option>
+                  <option>Excelente</option>
+                  <option>Boa</option>
+                  <option>Regular</option>
+                  <option>Ruim</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="criteria-card">
+              <div class="criteria-top">
+                <strong>Qualidade</strong>
+                <span class="muted small">Serviço bem feito e funcional</span>
+              </div>
+              <div class="select-wrap">
+                <select id="qualidade" required>
+                  <option value="">Selecione</option>
+                  <option>Excelente</option>
+                  <option>Boa</option>
+                  <option>Regular</option>
+                  <option>Ruim</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="criteria-card">
+              <div class="criteria-top">
+                <strong>Transparência</strong>
+                <span class="muted small">Orçamento e combinados foram claros</span>
+              </div>
+              <div class="select-wrap">
+                <select id="transparencia" required>
+                  <option value="">Selecione</option>
+                  <option>Excelente</option>
+                  <option>Boa</option>
+                  <option>Regular</option>
+                  <option>Ruim</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RECOMENDAÇÃO -->
+          <div class="recommend-card">
+            <div class="recommend-top">
+              <h3>Você recomenda este técnico?</h3>
+              <p class="muted">Isso ajuda outros clientes a escolherem com mais confiança.</p>
+            </div>
+
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="recomenda" required>
+                Sim, recomendo
+              </label>
+
+              <label class="radio-pill">
+                <input type="radio" name="recomenda" required>
+                Não recomendo
+              </label>
+            </div>
+          </div>
+
+          <!-- CHECKLIST -->
+          <div class="section-title compact">
+            <h3>O que aconteceu no atendimento?</h3>
+            <p class="muted">Marque o que se aplica.</p>
+          </div>
+
+          <div class="check-grid">
+            <label class="check-item">
+              <input type="checkbox">
+              Serviço foi concluído conforme combinado
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox">
+              O técnico explicou o diagnóstico com clareza
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox">
+              O valor final ficou dentro do esperado
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox">
+              Houve atraso, mas foi avisado com antecedência
+            </label>
+          </div>
+
+          <!-- COMENTÁRIO -->
+          <div class="input-group">
+            <label for="comentario">Comentário</label>
+            <textarea id="comentario" rows="5" placeholder="Conte sua experiência (sem dados sensíveis)."></textarea>
+            <span class="hint">Dica: fale sobre pontualidade, transparência e qualidade do serviço.</span>
+          </div>
+
+          <!-- BOTÕES -->
+          <div class="form-actions">
+            <button id="btnEnviarAvaliacao" type="submit" class="btn-primary">Enviar avaliação</button>
+            <a href="dashboard-cliente.html" class="btn-outline">Cancelar</a>
+          </div>
+
+          <p class="small-note">
+            Ao enviar, você concorda que sua avaliação poderá ser exibida no perfil do técnico.
+          </p>
+
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/avaliar.js"></script>
+
+</body>
+</html>

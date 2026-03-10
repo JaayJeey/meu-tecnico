@@ -1,0 +1,210 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/finalizar-atendimento-tecnico.css" />
+  <title>Finalizar Atendimento - Técnico | Meu Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <h1>
+      <a class="brand-link" href="index.html">Meu Técnico</a>
+    </h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Técnico</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+        <li class="active"><a href="meus-atendimentos-tecnico.html">Meus Atendimentos</a></li>
+        <li><a href="perfil-tecnico.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashboard-content">
+
+      <!-- TOPO -->
+      <div class="content-header">
+        <div>
+          <h2>Finalizar Atendimento</h2>
+          <p class="subtitle">
+            Registre o que foi feito, valor e observações. Ao finalizar, o cliente poderá avaliar.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <a href="acompanhar-chamado-tecnico.html" class="btn-outline">Voltar</a>
+          <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+        </div>
+      </div>
+
+      <!-- RESUMO -->
+      <section class="detail-card">
+        <div class="detail-top">
+          <div>
+            <h3>Troca de Tela - iPhone 15</h3>
+            <p class="muted">Chamado #MTG-0001 • Cliente: Maria Oliveira • São Paulo - SP</p>
+          </div>
+          <span class="status andamento">Em andamento</span>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-box">
+            <h4>Modalidade</h4>
+            <p>Em domicílio</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Urgência</h4>
+            <p>Alta</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Contato</h4>
+            <p>WhatsApp</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Início</h4>
+            <p>Hoje, 14:20</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Dica:</strong> registre o valor combinado e o que foi feito. Isso protege você e o cliente.
+        </div>
+      </section>
+
+      <!-- FORM FINALIZAÇÃO -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Registro de finalização</h3>
+          <p class="muted">No JS/BD, este formulário vai salvar e mudar o status para “Finalizado”.</p>
+        </div>
+
+        <!-- ADICIONADO ID -->
+        <form id="formFinalizar" class="finish-form" action="#" method="post">
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="statusFinal">Status final</label>
+              <select id="statusFinal" required>
+                <option value="">Selecione</option>
+                <option>Finalizado</option>
+                <option>Finalizado (sem solução)</option>
+                <option>Cancelado (por cliente)</option>
+                <option>Cancelado (por técnico)</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="dataHora">Data e hora</label>
+              <input id="dataHora" type="datetime-local" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="valor">Valor final (R$)</label>
+              <input id="valor" type="text" placeholder="Ex: 250,00" />
+              <p class="help">Opcional no front. No backend você decide se é obrigatório.</p>
+            </div>
+
+            <div class="input-group">
+              <label for="formaPgto">Forma de pagamento</label>
+              <select id="formaPgto">
+                <option value="">Selecione</option>
+                <option>Pix</option>
+                <option>Dinheiro</option>
+                <option>Cartão</option>
+                <option>Transferência</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="feito">O que foi feito</label>
+            <textarea id="feito" rows="4" placeholder="Ex: Realizada troca de tela, testes de touch e brilho. Aparelho entregue funcionando." required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea id="observacoes" rows="4" placeholder="Ex: Recomendei película e capa. Cliente orientado sobre cuidados e garantia do serviço."></textarea>
+          </div>
+
+          <div class="check-grid">
+            <label class="check-item">
+              <input id="confirmacaoServico" type="checkbox" required>
+              <span>Cliente ciente do serviço realizado e do valor final (quando aplicável).</span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Concordo em manter o histórico no sistema para segurança e transparência.</span>
+            </label>
+
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Serviço entregue com testes básicos realizados (ligar, touch, rede, etc.).</span>
+            </label>
+          </div>
+
+          <div class="action-row">
+
+            <!-- ADICIONADO ID -->
+            <button id="btnFinalizarAtendimento" class="btn-primary" type="submit">
+              Finalizar e liberar avaliação
+            </button>
+
+            <!-- ADICIONADO ID -->
+            <button id="btnRascunho" class="btn-outline" type="button">
+              Salvar como rascunho
+            </button>
+
+            <a class="btn-danger" href="meus-atendimentos-tecnico.html">Cancelar</a>
+          </div>
+
+          <p class="small-note">
+            Observação: botões ainda não executam ações sem JS/BD.
+          </p>
+        </form>
+      </section>
+
+      <!-- AVISO -->
+      <section class="detail-card warning-card">
+        <div class="section-title">
+          <h3>Importante</h3>
+          <p class="muted">Regras sugeridas para o backend (você pode ajustar).</p>
+        </div>
+
+        <ul class="rules">
+          <li>Ao finalizar, o chamado muda para <strong>Finalizado</strong> e o cliente pode avaliar.</li>
+          <li>Se estiver <strong>Cancelado</strong>, o cliente não avalia (ou avalia com regra diferente).</li>
+          <li>O registro de “o que foi feito” vira comprovante de transparência em caso de disputa.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="js/finalizar-atendimento-tecnico.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   VARIÁVEIS
+========================= */
+:root{
+    --azul-base: #0d1b2a;
+    --azul-secundario: #1b263b;
+    --cinza-claro: #f1f3f5;
+    --laranja-destaque: #f77f00;
+    --branco: #ffffff;
+}
+
+/* =========================
+   BODY (padrão do projeto)
+========================= */
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, var(--azul-base), var(--azul-secundario));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER AUTH
+========================= */
+.header-auth{
+    padding: 25px 50px;
+}
+
+.header-auth h1 a{
+    text-decoration: none;
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.auth-container{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* =========================
+   BOX
+========================= */
+.auth-box{
+    background-color: var(--branco);
+    width: 100%;
+    max-width: 460px;
+    padding: 45px;
+    border-radius: 14px;
+
+    /* detalhe premium padronizado */
+    border-top: 6px solid var(--laranja-destaque);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    animation: fadeUp 0.6s ease;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+.auth-box h2{
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--azul-base);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.subtitle{
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 28px;
+    color: #777;
+}
+
+/* =========================
+   INPUTS / SELECT
+========================= */
+.input-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.input-group label{
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--azul-base);
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group select{
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+    border-color: var(--laranja-destaque);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.15);
+}
+
+/* =========================
+   CHECKBOX
+========================= */
+.checkbox-group{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #555;
+}
+
+.checkbox-group input{
+    margin-top: 3px;
+    accent-color: var(--laranja-destaque);
+}
+
+/* =========================
+   BOTÃO
+========================= */
+.btn-primary{
+    width: 100%;
+    padding: 14px;
+    background-color: var(--laranja-destaque);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-primary:hover{
+    background-color: #ff9500;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(247, 127, 0, 0.35);
+}
+
+/* =========================
+   LINK LOGIN
+========================= */
+.login-link{
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #555;
+}
+
+.login-link a{
+    color: var(--laranja-destaque);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-link a:hover{
+    text-decoration: underline;
+}
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 480px){
+
+    .header-auth{
+        padding: 20px;
+        text-align: center;
+    }
+
+    .auth-box{
+        padding: 30px 25px;
+    }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/meus-atendimentos-tecnico.css">
+  <title>Meus Atendimentos - Técnico | Meu Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <h1>
+      <a class="brand-link" href="index.html">Meu Técnico</a>
+    </h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Técnico</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+        <li class="active"><a href="meus-atendimentos-tecnico.html">Meus Atendimentos</a></li>
+        <li><a href="perfil-tecnico.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashboard-content">
+
+      <!-- TOPO -->
+      <div class="content-header">
+        <div>
+          <h2>Meus Atendimentos</h2>
+          <p class="subtitle">
+            Aqui ficam os chamados que você aceitou. No JS/BD isso vai ser dinâmico.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <span class="badge">Ativos: 2</span>
+          <span class="badge">Finalizados: 1</span>
+        </div>
+      </div>
+
+      <!-- LISTA -->
+      <section class="atendimentos-list">
+
+        <!-- CARD 1 - EM ANDAMENTO -->
+        <article class="atendimento-card">
+          <div class="card-top">
+            <div>
+              <h3>Troca de Tela - iPhone 15</h3>
+              <p class="muted">Chamado #MTG-0001 • Cliente: Maria Oliveira • São Paulo - SP</p>
+            </div>
+
+            <span class="status andamento">Em andamento</span>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-box">
+              <h4>Urgência</h4>
+              <p>Alta</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Modalidade</h4>
+              <p>Em domicílio</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Contato</h4>
+              <p>WhatsApp</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Última atualização</h4>
+              <p>Hoje, 14:20</p>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="acompanhar-chamado-tecnico.html" class="btn-primary">Acompanhar</a>
+            <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+            <button type="button" class="btn-danger">Finalizar</button>
+          </div>
+
+          <p class="small-note">
+            Observação: “Finalizar” e “Acompanhar” terão regras no JS.
+          </p>
+        </article>
+
+        <!-- CARD 2 - AGENDADO -->
+        <article class="atendimento-card">
+          <div class="card-top">
+            <div>
+              <h3>Formatação Notebook Dell</h3>
+              <p class="muted">Chamado #MTG-0002 • Cliente: João Santos • Taboão da Serra - SP</p>
+            </div>
+
+            <span class="status agendado">Agendado</span>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-box">
+              <h4>Urgência</h4>
+              <p>Média</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Modalidade</h4>
+              <p>Retirada / Entrega</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Contato</h4>
+              <p>E-mail</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Agendado</h4>
+              <p>01/03 • 10:00</p>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="acompanhar-chamado-tecnico.html" class="btn-primary">Acompanhar</a>
+            <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+            <button type="button" class="btn-danger">Cancelar</button>
+          </div>
+
+          <p class="small-note">
+            Observação: “Cancelar” pode ficar bloqueado se estiver em andamento (regra do JS).
+          </p>
+        </article>
+
+        <!-- CARD 3 - FINALIZADO -->
+        <article class="atendimento-card">
+          <div class="card-top">
+            <div>
+              <h3>Configurar Wi-Fi</h3>
+              <p class="muted">Chamado #MTG-0003 • Cliente: Ana Lima • Embu das Artes - SP</p>
+            </div>
+
+            <span class="status finalizado">Finalizado</span>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-box">
+              <h4>Urgência</h4>
+              <p>Baixa</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Modalidade</h4>
+              <p>Remoto</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Contato</h4>
+              <p>WhatsApp</p>
+            </div>
+
+            <div class="mini-box">
+              <h4>Finalizado em</h4>
+              <p>22/02 • 17:40</p>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+          </div>
+
+          <div class="security-note">
+            <strong>Boas práticas:</strong> mantenha o histórico no sistema e evite armazenar dados do cliente fora da plataforma.
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/meus-atendimentos-tecnico.js"></script>
+</body>
+</html>

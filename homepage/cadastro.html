@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/cadastro.css" />
+
+  <title>Cadastro - Meu Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER AUTH -->
+  <header class="header-auth">
+    <h1><a href="index.html">Meu Técnico</a></h1>
+  </header>
+
+  <main class="auth-container">
+
+    <div class="auth-box">
+      <h2>Criar Conta</h2>
+      <p class="subtitle">Cadastro seguro com validação de identidade</p>
+
+      <!-- formulário principal -->
+      <form id="formCadastro" autocomplete="on">
+
+        <!-- IDENTIDADE -->
+        <div class="input-group">
+          <label for="nome">Nome completo</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="cpf">CPF</label>
+          <input
+            type="text"
+            id="cpf"
+            name="cpf"
+            placeholder="Digite seu CPF"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="nascimento">Data de nascimento</label>
+          <input
+            type="date"
+            id="nascimento"
+            name="nascimento"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="telefone">Telefone</label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            placeholder="(11) 99999-9999"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+          />
+        </div>
+
+        <!-- CONTA -->
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Digite seu e-mail"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Crie uma senha segura"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="confirmarSenha">Confirmar senha</label>
+          <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            placeholder="Confirme sua senha"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="tipoConta">Tipo de conta</label>
+          <select id="tipoConta" name="tipoConta" required>
+            <option value="">Selecione</option>
+            <option value="cliente">Sou Cliente</option>
+            <option value="tecnico">Sou Técnico</option>
+          </select>
+        </div>
+
+        <!-- TERMOS -->
+        <div class="checkbox-group">
+          <input type="checkbox" id="infoVerdadeira" required />
+          <label for="infoVerdadeira">Declaro que as informações são verdadeiras</label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="termos" required />
+          <label for="termos">Concordo com os Termos de Uso e Política de Privacidade</label>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Criar Conta Segura
+        </button>
+
+      </form>
+
+      <p class="login-link">
+        Já possui conta? <a href="login.html">Entrar</a>
+      </p>
+    </div>
+
+  </main>
+
+  <script src="js/cadastro.js"></script>
+
+</body>
+</html>

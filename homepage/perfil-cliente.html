@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/perfil-cliente-tecnico.css" />
+  <title>Meu Perfil - Cliente | Meu Técnico</title>
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h1 class="logo">
+      <a href="index.html">Meu Técnico</a>
+    </h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Usuário</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-cliente.html">Meus Chamados</a></li>
+        <li><a href="abrir-chamado.html">Abrir Chamado</a></li>
+        <li class="active"><a href="perfil-cliente.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <main class="dashboard-content">
+
+      <div class="content-header">
+        <h2>Meu Perfil (Cliente)</h2>
+
+        <div class="header-actions">
+          <a href="dashboard-cliente.html" class="btn-outline">Voltar</a>
+        </div>
+      </div>
+
+      <section class="profile-card">
+        <p class="profile-subtitle">
+          Mantenha seus dados atualizados para agilizar o atendimento e aumentar a segurança.
+        </p>
+
+        <form class="profile-form">
+
+          <div class="block-title">
+            <h3>Dados de validação</h3>
+            <p>Esses dados fortalecem a segurança e dificultam golpes.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="cpf">CPF</label>
+              <input id="cpf" type="text" placeholder="000.000.000-00" required />
+            </div>
+
+            <div class="input-group">
+              <label for="nascimento">Data de nascimento</label>
+              <input id="nascimento" type="date" required />
+            </div>
+          </div>
+
+          <div class="block-title">
+            <h3>Dados pessoais</h3>
+            <p>Informações básicas para contato e identificação.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="nome">Nome completo</label>
+              <input id="nome" type="text" placeholder="Ex: Maria Oliveira" required />
+            </div>
+
+            <div class="input-group">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" type="tel" placeholder="(11) 99999-9999" required />
+            </div>
+
+            <div class="input-group">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" placeholder="maria@email.com" required />
+            </div>
+
+            <div class="input-group">
+              <label for="contato">Contato preferido</label>
+              <select id="contato" required>
+                <option value="">Selecione</option>
+                <option>WhatsApp</option>
+                <option>E-mail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="block-title">
+            <h3>Localização</h3>
+            <p>Evite colocar endereço completo aqui. Use apenas cidade/UF e bairro (opcional).</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="cidade">Cidade / UF</label>
+              <input id="cidade" type="text" placeholder="Ex: Embu das Artes - SP" required />
+            </div>
+
+            <div class="input-group">
+              <label for="bairro">Bairro (opcional)</label>
+              <input id="bairro" type="text" placeholder="Ex: Centro" />
+            </div>
+          </div>
+
+          <div class="security-box">
+            <h3>Segurança</h3>
+            <ul>
+              <li>Não compartilhe endereço completo antes do chamado ser aceito.</li>
+              <li>Registre combinados e valores pelo sistema sempre que possível.</li>
+              <li>Use senhas fortes e não reutilize sua senha em outros sites.</li>
+            </ul>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Salvar Alterações</button>
+            <a href="dashboard-cliente.html" class="btn-outline">Cancelar</a>
+          </div>
+
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+  <script src="js/perfil-cliente.js"></script>
+</body>
+</html>

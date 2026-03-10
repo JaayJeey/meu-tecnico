@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/perfil-cliente-tecnico.css" />
+  <title>Meu Perfil - Técnico | Meu Técnico</title>
+</head>
+<body>
+
+  <header class="dashboard-header">
+    <h1 class="logo">
+      <a href="index.html">Meu Técnico</a>
+    </h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Técnico</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+        <li><a href="dashboard-tecnico.html">Meus Atendimentos</a></li>
+        <li class="active"><a href="perfil-tecnico.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+    <main class="dashboard-content">
+
+      <div class="content-header">
+        <h2>Meu Perfil (Técnico)</h2>
+
+        <div class="header-actions">
+          <a href="dashboard-tecnico.html" class="btn-outline">Voltar</a>
+        </div>
+      </div>
+
+      <section class="profile-card">
+        <p class="profile-subtitle">
+          Um perfil completo aumenta a confiança e melhora suas chances de aceitar chamados.
+        </p>
+
+        <form class="profile-form">
+
+          <div class="block-title">
+            <h3>Dados de validação</h3>
+            <p>Esses dados fortalecem a segurança e dificultam golpes.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="cpf">CPF</label>
+              <input id="cpf" type="text" placeholder="000.000.000-00" required />
+            </div>
+
+            <div class="input-group">
+              <label for="nascimento">Data de nascimento</label>
+              <input id="nascimento" type="date" required />
+            </div>
+          </div>
+
+          <div class="block-title">
+            <h3>Dados pessoais</h3>
+            <p>Informações básicas para contato e identificação.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="nome">Nome completo</label>
+              <input id="nome" type="text" placeholder="Ex: João Silva" required />
+            </div>
+
+            <div class="input-group">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" type="tel" placeholder="(11) 99999-9999" required />
+            </div>
+
+            <div class="input-group">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" placeholder="joao@email.com" required />
+            </div>
+
+            <div class="input-group">
+              <label for="contato">Contato preferido</label>
+              <select id="contato" required>
+                <option value="">Selecione</option>
+                <option>WhatsApp</option>
+                <option>E-mail</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="block-title">
+            <h3>Dados profissionais</h3>
+            <p>Ajuda o cliente a entender seu perfil e decidir com mais segurança.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="especialidade">Especialidade principal</label>
+              <select id="especialidade" required>
+                <option value="">Selecione</option>
+                <option>Smartphone</option>
+                <option>Notebook</option>
+                <option>PC / Desktop</option>
+                <option>Rede / Internet</option>
+                <option>TV / Eletrônicos</option>
+                <option>Outros</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="experiencia">Experiência (anos)</label>
+              <input id="experiencia" type="number" min="0" placeholder="Ex: 3" required />
+            </div>
+
+            <div class="input-group">
+              <label for="preco">Preço base (opcional)</label>
+              <input id="preco" type="text" placeholder="Ex: A partir de R$120" />
+            </div>
+
+            <div class="input-group">
+              <label for="modalidade">Modalidade</label>
+              <select id="modalidade" required>
+                <option value="">Selecione</option>
+                <option>Em domicílio</option>
+                <option>Retirada / Entrega</option>
+                <option>Remoto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="block-title">
+            <h3>Atuação</h3>
+            <p>Use cidade/UF e região. Endereço completo apenas após aceitar chamado.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="cidade">Cidade / UF</label>
+              <input id="cidade" type="text" placeholder="Ex: São Paulo - SP" required />
+            </div>
+
+            <div class="input-group">
+              <label for="regiao">Região atendida (opcional)</label>
+              <input id="regiao" type="text" placeholder="Ex: Zona Sul / ABC" />
+            </div>
+          </div>
+
+          <div class="security-box">
+            <h3>Boas práticas</h3>
+            <ul>
+              <li>Atualize o status dos atendimentos para manter transparência.</li>
+              <li>Evite aceitar mais do que consegue atender com qualidade.</li>
+              <li>Registre combinados pelo sistema sempre que possível.</li>
+            </ul>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Salvar Alterações</button>
+            <a href="dashboard-tecnico.html" class="btn-outline">Cancelar</a>
+          </div>
+
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+  <script src="js/perfil-tecnico.js"></script>
+</body>
+</html>

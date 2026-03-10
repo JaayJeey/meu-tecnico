@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/detalhe-chamado-tecnico.css">
+  <title>Detalhes do Chamado - Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <h1><a class="brand-link" href="index.html">Meu Técnico</a></h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Técnico</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+        <li><a href="meus-atendimentos-tecnico.html">Meus Atendimentos</a></li>
+        <li><a href="perfil-tecnico.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashboard-content">
+
+      <!-- TOPO -->
+      <div class="content-header">
+        <div>
+          <h2>Detalhes do Chamado</h2>
+          <p class="subtitle">Analise as informações antes de aceitar. Evite assumir atendimentos fora da sua capacidade.</p>
+        </div>
+
+        <div class="header-actions">
+          <a href="dashboard-tecnico.html" class="btn-outline">Voltar</a>
+
+          <a href="acompanhar-chamado-tecnico.html" class="btn-primary">Acompanhar atendimento</a>
+
+          <!-- ADICIONADO ID -->
+          <button id="btnRecusarChamado" type="button" class="btn-danger">Recusar</button>
+
+          <!-- ADICIONADO ID -->
+          <button id="btnAceitarChamado" type="button" class="btn-primary">Aceitar chamado</button>
+        </div>
+      </div>
+
+      <!-- CARD PRINCIPAL -->
+      <section class="detail-card">
+        <div class="detail-top">
+          <div>
+            <h3>Troca de Tela - iPhone 15</h3>
+            <p class="muted">Chamado #MTG-0001 • Aberto em: 22/02/2026</p>
+          </div>
+
+          <span class="status aberto">Aberto</span>
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-box">
+            <h4>Categoria</h4>
+            <p>Smartphone</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Urgência</h4>
+            <p>Alta</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Modalidade</h4>
+            <p>Em domicílio</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Local (Aproximado)</h4>
+            <p>São Paulo - SP (bairro opcional)</p>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h4>Descrição</h4>
+          <p>
+            A tela do iPhone 15 trincou e parou de responder em algumas áreas. Preciso de avaliação e troca.
+            O aparelho liga normalmente, mas o toque falha.
+          </p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-box">
+            <h4>Orçamento estimado</h4>
+            <p>R$300 a R$600</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Contato preferido</h4>
+            <p>WhatsApp</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Preferência</h4>
+            <p>Atendimento rápido</p>
+          </div>
+
+          <div class="info-box">
+            <h4>Observação</h4>
+            <p>Sem endereço completo</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Segurança:</strong> o cliente não deve enviar endereço completo aqui. Combine após aceitar e registre o básico no sistema.
+        </div>
+      </section>
+
+      <!-- DADOS DO CLIENTE -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Dados do cliente</h3>
+          <p class="muted">Informações essenciais para contato e alinhamento do atendimento.</p>
+        </div>
+
+        <div class="tech-row">
+          <div class="tech-info">
+            <h4>Maria Oliveira</h4>
+            <p class="muted">Contato: WhatsApp • Cidade: São Paulo - SP</p>
+          </div>
+
+          <div class="tech-actions">
+            <a class="btn-outline" href="perfil-cliente.html">Ver perfil</a>
+            <button class="btn-primary" type="button">Entrar em contato</button>
+          </div>
+        </div>
+
+        <p class="small-note">
+          Boas práticas: combine horários e valores com clareza e registre o que for importante.
+        </p>
+      </section>
+
+      <!-- STATUS / AÇÕES DO ATENDIMENTO -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Status do atendimento</h3>
+          <p class="muted">Atualize o status para manter o histórico do chamado organizado.</p>
+        </div>
+
+        <div class="action-row">
+
+          <!-- ADICIONADO ID -->
+          <button id="btnAndamento" type="button" class="btn-outline">Marcar como em andamento</button>
+
+          <!-- ADICIONADO ID -->
+          <button id="btnFinalizado" type="button" class="btn-primary">Marcar como finalizado</button>
+
+        </div>
+
+        <p class="small-note">
+          Observação: as mudanças de status serão refletidas automaticamente quando o sistema estiver integrado.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ADICIONADO SCRIPT -->
+  <script src="js/detalhe-chamado-tecnico.js"></script>
+
+</body>
+</html>

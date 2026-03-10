@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/dashboard-tecnico.css" />
+  <title>Dashboard - Técnico | Meu Técnico</title>
+</head>
+<body>
+
+<header class="dashboard-header">
+  <h1><a class="brand-link" href="index.html">Meu Técnico</a></h1>
+
+  <div class="user-area">
+    <span id="userName">Olá, Técnico</span>
+    <a href="login.html" class="logout-btn">Sair</a>
+  </div>
+</header>
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+  <ul>
+    <li class="active"><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+    <li><a href="meus-atendimentos-tecnico.html">Meus Atendimentos</a></li>
+    <li><a href="perfil-tecnico.html">Meu Perfil</a></li>
+  </ul>
+</aside>
+
+<main class="dashboard-content">
+
+<div class="content-header">
+  <div>
+    <h2>Chamados Disponíveis</h2>
+    <p class="subtitle">Escolha um chamado e aceite apenas o que conseguir atender com qualidade.</p>
+  </div>
+
+  <div class="header-actions">
+    <span class="badge">Exibindo: <strong>Todos</strong></span>
+    <a class="btn-outline" href="meus-atendimentos-tecnico.html">Meus Atendimentos</a>
+  </div>
+</div>
+
+<section class="chamados-list">
+
+<article class="chamado-card">
+
+<div class="card-top">
+<div>
+<h3>Troca de Tela - iPhone 15</h3>
+<p class="muted">Chamado #MTG-0001 • São Paulo - SP • Modalidade: Em domicílio</p>
+</div>
+<span class="status aberto">Aberto</span>
+</div>
+
+<p class="description">
+Cliente relata tela trincada e falha no touch. Solicita orçamento e prazo.
+</p>
+
+<div class="card-actions">
+<a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+<button id="btnAceitarChamado1" class="btn-primary">Aceitar chamado</button>
+</div>
+
+</article>
+
+<article class="chamado-card">
+
+<div class="card-top">
+<div>
+<h3>Notebook não liga</h3>
+<p class="muted">Chamado #MTG-0002 • Taboão da Serra - SP • Modalidade: Retirada / Entrega</p>
+</div>
+<span class="status aberto">Aberto</span>
+</div>
+
+<p class="description">
+Usuário informa que o notebook parou do nada. Sem sinais de energia.
+</p>
+
+<div class="card-actions">
+<a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+<button id="btnAceitarChamado2" class="btn-primary">Aceitar chamado</button>
+</div>
+
+</article>
+
+</section>
+
+<p class="rule-note">
+Observação: por enquanto isso é estático. No backend, essa lista virará dinâmica.
+</p>
+
+</main>
+</div>
+
+<script src="js/dashboard-tecnico.js"></script>
+
+</body>
+</html>

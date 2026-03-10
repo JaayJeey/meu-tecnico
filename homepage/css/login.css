@@ -1,0 +1,237 @@
+/* =========================
+   RESET
+========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   VARIÁVEIS
+========================= */
+:root{
+    --azul-base: #0d1b2a;
+    --azul-secundario: #1b263b;
+    --cinza-claro: #f1f3f5;
+    --laranja-destaque: #f77f00;
+    --branco: #ffffff;
+}
+
+/* =========================
+   BODY (padrão do projeto)
+========================= */
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, var(--azul-base), var(--azul-secundario));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER AUTH (igual cadastro)
+========================= */
+.header-auth{
+    padding: 25px 50px;
+}
+
+.header-auth h1 a{
+    text-decoration: none;
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.auth-container{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* =========================
+   CARD
+========================= */
+.auth-card{
+    background-color: var(--branco);
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 40px;
+    border-radius: 14px;
+
+    /* detalhe premium (igual você pediu) */
+    border-top: 6px solid var(--laranja-destaque);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    text-align: center;
+
+    animation: fadeUp 0.6s ease;
+    transition: 0.3s;
+}
+
+.auth-card:hover{
+    transform: translateY(-4px);
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+.auth-card h1{
+    color: var(--azul-base);
+    font-size: 22px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.auth-card h2{
+    font-size: 18px;
+    margin-bottom: 28px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.input-group{
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--azul-base);
+}
+
+.input-group input{
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.input-group input:focus{
+    outline: none;
+    border-color: var(--laranja-destaque);
+    box-shadow: 0 0 0 3px rgba(247, 127, 0, 0.15);
+}
+
+/* =========================
+   OPÇÕES
+========================= */
+.form-options{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 22px;
+    font-size: 13px;
+    color: #555;
+}
+
+.form-options label{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-options input{
+    accent-color: var(--laranja-destaque);
+}
+
+.form-options a{
+    text-decoration: none;
+    color: var(--azul-base);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.form-options a:hover{
+    color: var(--laranja-destaque);
+}
+
+/* =========================
+   BOTÃO
+========================= */
+.btn-primary{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--laranja-destaque);
+    color: var(--branco);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover{
+    background-color: #ff9500;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(247, 127, 0, 0.35);
+}
+
+/* =========================
+   LINK CADASTRO
+========================= */
+.register-link{
+    margin-top: 22px;
+    font-size: 14px;
+    color: #555;
+}
+
+.register-link a{
+    text-decoration: none;
+    color: var(--laranja-destaque);
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.register-link a:hover{
+    text-decoration: underline;
+}
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+@keyframes fadeUp{
+    from{
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 480px){
+
+    .header-auth{
+        padding: 20px;
+        text-align: center;
+    }
+
+    .auth-card{
+        padding: 35px 25px;
+    }
+
+    .form-options{
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+}

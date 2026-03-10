@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+
+  <title>Entrar - Meu Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER AUTH (mesmo padrão do cadastro) -->
+  <header class="header-auth">
+    <h1><a href="index.html">Meu Técnico</a></h1>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+
+      <h1>Entrar na plataforma</h1>
+      <h2>Use seu e-mail e senha para acessar</h2>
+
+      <form id="loginForm" action="#" method="post" autocomplete="on">
+
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Digite seu e-mail"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <label>
+            <input type="checkbox" name="lembrar" />
+            Lembrar-me
+          </label>
+
+          <a href="#">Esqueceu a senha?</a>
+        </div>
+
+        <p id="mensagemLogin"></p>
+
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+
+      <p class="register-link">
+        Não tem conta? <a href="cadastro.html">Cadastre-se</a>
+      </p>
+
+    </div>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

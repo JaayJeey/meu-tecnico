@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/acompanhar-chamado-tecnico.css">
+  <title>Acompanhar Chamado - Técnico | Meu Técnico</title>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <h1>
+      <a class="brand-link" href="index.html">Meu Técnico</a>
+    </h1>
+
+    <div class="user-area">
+      <span id="userName">Olá, Técnico</span>
+      <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul>
+        <li><a href="dashboard-tecnico.html">Chamados Disponíveis</a></li>
+        <li class="active"><a href="meus-atendimentos-tecnico.html">Meus Atendimentos</a></li>
+        <li><a href="perfil-tecnico.html">Meu Perfil</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="dashboard-content">
+
+      <!-- TOPO -->
+      <div class="content-header">
+        <div>
+          <h2>Acompanhar Chamado (Técnico)</h2>
+          <p class="subtitle">
+            Atualize status e registre mensagens. No JS/BD isso vai virar dinâmico.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <a href="meus-atendimentos-tecnico.html" class="btn-outline">Voltar</a>
+          <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+          <button id="btnAtualizarStatusTopo" class="btn-primary" type="button">Atualizar status</button>
+        </div>
+      </div>
+
+      <!-- RESUMO DO CHAMADO -->
+      <section class="detail-card">
+        <div class="detail-top">
+          <div>
+            <h3 id="tituloChamado">Troca de Tela - iPhone 15</h3>
+            <p class="muted" id="resumoChamado">Chamado #MTG-0001 • Cliente: Maria Oliveira • São Paulo - SP</p>
+          </div>
+          <span class="status andamento" id="statusChamado">Em andamento</span>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-box">
+            <h4>Urgência</h4>
+            <p id="urgenciaChamado">Alta</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Modalidade</h4>
+            <p id="modalidadeChamado">Em domicílio</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Contato</h4>
+            <p id="contatoChamado">WhatsApp</p>
+          </div>
+
+          <div class="mini-box">
+            <h4>Última atualização</h4>
+            <p id="ultimaAtualizacao">Hoje, 14:20</p>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Boas práticas:</strong> registre combinados e status pelo sistema. Evite pedir dados sensíveis por mensagem.
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Linha do tempo</h3>
+          <p class="muted">Exemplo visual. No JS, os estados serão controlados pelo sistema.</p>
+        </div>
+
+        <div class="timeline" id="timelineContainer">
+
+          <div class="timeline-item done">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Chamado aberto</h4>
+              <p class="muted">22/02/2026 • 10:12</p>
+              <p>Cliente abriu o chamado com descrição do problema.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item done">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Você aceitou</h4>
+              <p class="muted">22/02/2026 • 12:05</p>
+              <p>Atendimento aceito. Início do contato e análise inicial.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item current">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Em andamento</h4>
+              <p class="muted">Hoje • 14:20</p>
+              <p>Atendimento em progresso. Atualize status conforme evolução.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Aguardando finalização</h4>
+              <p class="muted">Aguardando</p>
+              <p>Ao concluir, finalize e deixe o cliente avaliar.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ATUALIZAÇÕES / LOG -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Registro de atualizações</h3>
+          <p class="muted">Histórico de mensagens e mudanças de status (no JS vira feed).</p>
+        </div>
+
+        <div class="updates" id="updatesContainer">
+
+          <div class="update-row">
+            <div class="update-badge">HOJE</div>
+            <div class="update-card">
+              <div class="update-top">
+                <strong>Status atualizado</strong>
+                <span class="muted">14:20</span>
+              </div>
+              <p>Iniciei o atendimento e confirmei análise do aparelho.</p>
+            </div>
+          </div>
+
+          <div class="update-row">
+            <div class="update-badge">ONTEM</div>
+            <div class="update-card">
+              <div class="update-top">
+                <strong>Chamado aceito</strong>
+                <span class="muted">12:05</span>
+              </div>
+              <p>Aceitei o chamado e solicitei mais detalhes do problema ao cliente.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="form-card">
+          <h3>Adicionar atualização</h3>
+          <p class="muted">Visual por enquanto. No JS vai salvar no histórico.</p>
+
+          <form id="formAtualizacao" class="update-form" action="#" method="post">
+            <div class="grid-2">
+              <div class="input-group">
+                <label for="tipo">Tipo</label>
+                <select id="tipo" required>
+                  <option value="">Selecione</option>
+                  <option>Status</option>
+                  <option>Mensagem</option>
+                  <option>Checklist</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="hora">Hora</label>
+                <input id="hora" type="time" required />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="mensagem">Descrição</label>
+              <textarea id="mensagem" rows="4" placeholder="Ex: Diagnóstico inicial concluído, aguardando aprovação do cliente..." required></textarea>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-primary" type="submit">Salvar atualização</button>
+              <button id="btnLimparAtualizacao" class="btn-danger" type="button">Limpar</button>
+            </div>
+          </form>
+
+          <p class="small-note">Observação: botões ainda não executam ações sem JS/BD.</p>
+        </div>
+      </section>
+
+      <!-- AÇÕES RÁPIDAS -->
+      <section class="detail-card">
+        <div class="section-title">
+          <h3>Ações rápidas (Técnico)</h3>
+          <p class="muted">No projeto final, isso vai seguir regras (não permitir finalizar duas vezes, etc.).</p>
+        </div>
+
+        <div class="action-row">
+          <a href="detalhe-chamado-tecnico.html" class="btn-outline">Ver detalhes</a>
+          <button id="btnAgendado" class="btn-outline" type="button">Marcar como agendado</button>
+          <button id="btnEmAndamento" class="btn-primary" type="button">Marcar como em andamento</button>
+          <a href="finalizar-atendimento-tecnico.html" class="btn-danger">Finalizar atendimento</a>
+        </div>
+
+        <div class="security-note">
+          <strong>Importante:</strong> mantenha postura profissional, registre valores e combinados no sistema e evite solicitar dados sensíveis.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/acompanhar-chamado-tecnico.js"></script>
+</body>
+</html>

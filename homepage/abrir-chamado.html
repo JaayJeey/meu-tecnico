@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/abrir-chamado.css">
+<title>Abrir Chamado - Meu Técnico</title>
+</head>
+<body>
+
+<header class="dashboard-header">
+    <h1>Meu Técnico</h1>
+
+    <div class="user-area">
+        <span id="userName">Olá, Usuário</span>
+        <a href="login.html" class="logout-btn">Sair</a>
+    </div>
+</header>
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+<ul>
+    <li><a href="dashboard-cliente.html">Meus Chamados</a></li>
+    <li class="active"><a href="abrir-chamado.html">Abrir Chamado</a></li>
+    <li><a href="perfil-cliente.html">Meu Perfil</a></li>
+</ul>
+</aside>
+
+<main class="dashboard-content">
+
+<div class="content-header">
+    <h2>Abrir Chamado</h2>
+    <a href="dashboard-cliente.html" class="btn-outline">Voltar</a>
+</div>
+
+<section class="form-card">
+
+<p class="form-subtitle">
+Preencha as informações abaixo para encontrarmos o técnico ideal com mais rapidez e segurança.
+</p>
+
+<form id="abrirChamadoForm" class="chamado-form">
+
+<div class="input-group">
+<label for="categoria">Categoria</label>
+<select id="categoria" required>
+<option value="">Selecione</option>
+<option>Smartphone</option>
+<option>Notebook</option>
+<option>PC / Desktop</option>
+<option>Rede / Internet</option>
+<option>Outros</option>
+</select>
+</div>
+
+<div class="input-group">
+<label for="urgencia">Urgência</label>
+<select id="urgencia" required>
+<option>Baixa</option>
+<option>Média</option>
+<option>Alta</option>
+</select>
+</div>
+
+<div class="input-group">
+<label for="titulo">Título do chamado</label>
+<input id="titulo" type="text" placeholder="Ex: Troca de tela iPhone 15" required>
+</div>
+
+<div class="input-group">
+<label for="descricao">Descrição</label>
+<textarea id="descricao" rows="5" placeholder="Explique o problema com detalhes..." required></textarea>
+</div>
+
+<div class="input-group">
+<label for="local">Cidade / Bairro</label>
+<input id="local" type="text" placeholder="Ex: Embu das Artes - SP" required>
+</div>
+
+<div class="input-group">
+<label for="modalidade">Modalidade</label>
+<select id="modalidade" required>
+<option value="">Selecione</option>
+<option>Em domicílio</option>
+<option>Retirada / Entrega</option>
+<option>Remoto</option>
+</select>
+</div>
+
+<div class="input-group">
+<label for="orcamento">Orçamento estimado (opcional)</label>
+<input id="orcamento" type="text" placeholder="Ex: R$150 a R$300">
+</div>
+
+<div class="input-group">
+<label for="contato">Contato preferido</label>
+<select id="contato" required>
+<option value="">Selecione</option>
+<option>WhatsApp</option>
+<option>E-mail</option>
+</select>
+</div>
+
+<div class="checkbox-group">
+<input id="confirmacao" type="checkbox" required>
+<label for="confirmacao">
+Confirmo que as informações são verdadeiras e desejo abrir este chamado.
+</label>
+</div>
+
+<div class="form-actions">
+<button type="submit" class="btn-primary">Enviar Chamado</button>
+<a href="dashboard-cliente.html" class="btn-outline">Cancelar</a>
+</div>
+
+</form>
+
+<p class="note">
+Segurança: o endereço completo só deve ser compartilhado após o técnico aceitar o chamado.
+</p>
+
+</section>
+
+</main>
+</div>
+
+<script src="js/abrir-chamado.js"></script>
+</body>
+</html>
