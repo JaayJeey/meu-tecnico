@@ -1,111 +1,166 @@
 document.addEventListener("DOMContentLoaded", () => {
-
     verificarSessaoTecnico();
     carregarNomeUsuario();
+    inicializarLogout();
     carregarPerfilTecnico();
-    inicializarFormulario();
-
+    inicializarFormularioPerfil();
 });
 
-
-function verificarSessaoTecnico(){
-
+function verificarSessaoTecnico() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
 
-    if(!sessao){
+    if (!sessao) {
         window.location.href = "login.html";
         return;
     }
 
-    if(sessao.tipo !== "tecnico"){
+    if (sessao.tipo !== "tecnico") {
         window.location.href = "login.html";
     }
-
 }
 
-
-function carregarNomeUsuario(){
-
+function carregarNomeUsuario() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
     const userName = document.getElementById("userName");
 
-    if(sessao && userName){
+    if (sessao && userName) {
         userName.textContent = `Olá, ${sessao.nome}`;
     }
-
 }
 
+function inicializarLogout() {
+    const logoutBtn = document.querySelector(".logout-btn");
 
-function carregarPerfilTecnico(){
+    if (!logoutBtn) return;
 
+    logoutBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("sessao");
+        window.location.href = "login.html";
+    });
+}
+
+async function carregarPerfilTecnico() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    if (!sessao) return;
 
-    const usuario = usuarios.find(u => u.id === sessao.id);
+    const dados = new URLSearchParams();
+    dados.append("tecnico_id", sessao.id);
 
-    if(!usuario){
-        return;
-    }
+    try {
+        const resposta = await fetch("../api/buscar-perfil-tecnico.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: dados.toString()
+        });
 
-    document.getElementById("nome").value = usuario.nome || "";
-    document.getElementById("email").value = usuario.email || "";
-    document.getElementById("telefone").value = usuario.telefone || "";
-    document.getElementById("cpf").value = usuario.cpf || "";
-    document.getElementById("nascimento").value = usuario.nascimento || "";
-    document.getElementById("contato").value = usuario.contato || "";
+        const texto = await resposta.text();
+        console.log("Resposta perfil técnico:", texto);
 
-    document.getElementById("especialidade").value = usuario.especialidade || "";
-    document.getElementById("experiencia").value = usuario.experiencia || "";
-    document.getElementById("preco").value = usuario.preco || "";
-    document.getElementById("modalidade").value = usuario.modalidade || "";
-
-    document.getElementById("cidade").value = usuario.cidade || "";
-    document.getElementById("regiao").value = usuario.regiao || "";
-
-}
-
-
-function inicializarFormulario(){
-
-    const formulario = document.querySelector(".profile-form");
-
-    if(!formulario){
-        return;
-    }
-
-    formulario.addEventListener("submit", function(event){
-
-        event.preventDefault();
-
-        const sessao = JSON.parse(localStorage.getItem("sessao"));
-        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-
-        const usuarioIndex = usuarios.findIndex(u => u.id === sessao.id);
-
-        if(usuarioIndex === -1){
-            alert("Usuário não encontrado.");
+        let resultado;
+        try {
+            resultado = JSON.parse(texto);
+        } catch {
+            alert("Resposta inválida do servidor.");
             return;
         }
 
-        usuarios[usuarioIndex].nome = document.getElementById("nome").value.trim();
-        usuarios[usuarioIndex].email = document.getElementById("email").value.trim();
-        usuarios[usuarioIndex].telefone = document.getElementById("telefone").value.trim();
-        usuarios[usuarioIndex].cpf = document.getElementById("cpf").value.trim();
-        usuarios[usuarioIndex].nascimento = document.getElementById("nascimento").value;
-        usuarios[usuarioIndex].contato = document.getElementById("contato").value;
+        if (!resultado.sucesso) {
+            alert(resultado.mensagem || "Não foi possível carregar o perfil.");
+            return;
+        }
 
-        usuarios[usuarioIndex].especialidade = document.getElementById("especialidade").value;
-        usuarios[usuarioIndex].experiencia = document.getElementById("experiencia").value;
-        usuarios[usuarioIndex].preco = document.getElementById("preco").value.trim();
-        usuarios[usuarioIndex].modalidade = document.getElementById("modalidade").value;
+        preencherFormulario(resultado.tecnico);
 
-        usuarios[usuarioIndex].cidade = document.getElementById("cidade").value.trim();
-        usuarios[usuarioIndex].regiao = document.getElementById("regiao").value.trim();
+    } catch (erro) {
+        console.error("Erro ao carregar perfil:", erro);
+        alert("Erro na conexão com o servidor.");
+    }
+}
 
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+function preencherFormulario(tecnico) {
+    setValor("nome", tecnico.nome);
+    setValor("cpf", tecnico.cpf);
+    setValor("nascimento", tecnico.nascimento);
+    setValor("telefone", tecnico.telefone);
+    setValor("email", tecnico.email);
+}
 
-        alert("Perfil atualizado com sucesso!");
+function inicializarFormularioPerfil() {
+    const form = document.getElementById("formPerfilTecnico");
+    if (!form) return;
 
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const sessao = JSON.parse(localStorage.getItem("sessao"));
+
+        const nome = getValor("nome");
+        const cpf = getValor("cpf");
+        const nascimento = getValor("nascimento");
+        const telefone = getValor("telefone");
+        const email = getValor("email");
+
+        if (!nome || !cpf || !nascimento || !telefone || !email) {
+            alert("Preencha todos os campos obrigatórios.");
+            return;
+        }
+
+        const dados = new URLSearchParams();
+        dados.append("id", sessao.id);
+        dados.append("nome", nome);
+        dados.append("cpf", cpf);
+        dados.append("nascimento", nascimento);
+        dados.append("telefone", telefone);
+        dados.append("email", email);
+
+        try {
+            const resposta = await fetch("../api/atualizar-perfil-tecnico.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: dados.toString()
+            });
+
+            const texto = await resposta.text();
+            console.log("Resposta atualizar perfil técnico:", texto);
+
+            let resultado;
+            try {
+                resultado = JSON.parse(texto);
+            } catch {
+                alert("Resposta inválida do servidor.");
+                return;
+            }
+
+            if (!resultado.sucesso) {
+                alert(resultado.mensagem || "Não foi possível atualizar o perfil.");
+                return;
+            }
+
+            const sessaoAtual = JSON.parse(localStorage.getItem("sessao"));
+            sessaoAtual.nome = nome;
+            localStorage.setItem("sessao", JSON.stringify(sessaoAtual));
+
+            alert("Perfil atualizado com sucesso.");
+            window.location.reload();
+
+        } catch (erro) {
+            console.error("Erro ao atualizar perfil:", erro);
+            alert("Erro na conexão com o servidor.");
+        }
     });
+}
 
+function getValor(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+}
+
+function setValor(id, valor) {
+    const el = document.getElementById(id);
+    if (el) el.value = valor || "";
 }

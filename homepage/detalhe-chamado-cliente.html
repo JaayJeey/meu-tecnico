@@ -4,19 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- GOOGLE FONT -->
+  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/detalhe-chamado-cliente.css">
-  <title>Detalhes do Chamado - Cliente</title>
+  <link rel="stylesheet" href="css/acompanhar-chamado.css">
+  <title>Acompanhar Chamado - Cliente</title>
 </head>
 <body>
 
   <!-- HEADER -->
   <header class="dashboard-header">
-    <h1>
-      <a class="brand-link" href="index.html">Meu Técnico</a>
-    </h1>
+    <h1><a class="brand-link" href="index.html">Meu Técnico</a></h1>
 
     <div class="user-area">
       <span id="userName">Olá, Usuário</span>
@@ -41,119 +39,137 @@
       <!-- TOPO -->
       <div class="content-header">
         <div>
-          <h2>Detalhes do Chamado</h2>
-          <p class="subtitle">
-            Veja as informações completas do seu chamado antes de acompanhar ou finalizar.
-          </p>
+          <h2>Acompanhar Chamado</h2>
+          <p class="subtitle">Acompanhe o andamento em tempo real e consulte o histórico do atendimento.</p>
         </div>
 
         <div class="header-actions">
-          <a href="dashboard-cliente.html" class="btn-outline">Voltar</a>
-          <a href="acompanhar-chamado.html" class="btn-primary">Acompanhar</a>
+          <a href="#" class="btn-outline">Voltar</a>
+          <a href="#" class="btn-primary">Avaliar</a>
         </div>
       </div>
 
-      <!-- CARD PRINCIPAL -->
+      <!-- RESUMO DO CHAMADO -->
       <section class="detail-card">
 
         <div class="detail-top">
+
           <div>
-            <h3>Troca de Tela - iPhone 15</h3>
-            <p class="muted">
-              Chamado #MTG-0001 • Aberto em: 22/02/2026
+            <h3 id="tituloChamado">Troca de Tela - iPhone 15</h3>
+            <p id="resumoChamado" class="muted">
+              Chamado #MTG-0001 • Técnico: João Silva • Local: São Paulo - SP
             </p>
           </div>
 
-          <span class="status andamento">Em andamento</span>
+          <span id="statusChamado" class="status andamento">Em andamento</span>
+
         </div>
 
-        <div class="detail-grid">
+        <div class="mini-grid">
 
-          <div class="info-box">
-            <h4>Categoria</h4>
-            <p>Smartphone</p>
-          </div>
-
-          <div class="info-box">
+          <div class="mini-box">
             <h4>Urgência</h4>
-            <p>Alta</p>
+            <p id="urgenciaChamado">Alta</p>
           </div>
 
-          <div class="info-box">
+          <div class="mini-box">
             <h4>Modalidade</h4>
-            <p>Em domicílio</p>
+            <p id="modalidadeChamado">Em domicílio</p>
           </div>
 
-          <div class="info-box">
-            <h4>Local (aproximado)</h4>
-            <p>São Paulo - SP</p>
+          <div class="mini-box">
+            <h4>Contato</h4>
+            <p id="contatoChamado">WhatsApp</p>
           </div>
 
-        </div>
-
-        <div class="info-block">
-          <h4>Descrição</h4>
-          <p>
-            A tela do iPhone 15 trincou e parou de responder em algumas áreas.
-            Preciso de avaliação e troca.
-          </p>
-        </div>
-
-        <div class="detail-grid">
-
-          <div class="info-box">
-            <h4>Orçamento estimado</h4>
-            <p>R$ 300 a R$ 600</p>
-          </div>
-
-          <div class="info-box">
-            <h4>Contato preferido</h4>
-            <p>WhatsApp</p>
-          </div>
-
-          <div class="info-box">
+          <div class="mini-box">
             <h4>Última atualização</h4>
-            <p>Hoje, 14:20</p>
-          </div>
-
-          <div class="info-box">
-            <h4>Status atual</h4>
-            <p>Em andamento</p>
+            <p id="ultimaAtualizacao">Hoje, 14:20</p>
           </div>
 
         </div>
 
       </section>
 
-      <!-- TÉCNICO -->
+      <!-- TIMELINE -->
       <section class="detail-card">
 
         <div class="section-title">
-          <h3>Técnico responsável</h3>
-          <p class="muted">
-            Essas informações ficam visíveis após o técnico aceitar o chamado.
-          </p>
+          <h3>Linha do tempo</h3>
+          <p class="muted">Histórico do atendimento registrado no sistema.</p>
         </div>
 
-        <div class="tech-row">
+        <div class="timeline" id="timelineContainer">
 
-          <div class="tech-info">
-            <h4>João Silva</h4>
-            <p class="muted">
-              Especialidade: Smartphones • Avaliação: 4,8 ⭐
-            </p>
+          <div class="timeline-item done">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Chamado aberto</h4>
+              <p class="muted">22/02/2026 • 10:12</p>
+              <p>Chamado criado com sucesso e aguardando técnico.</p>
+            </div>
           </div>
 
-          <div class="tech-actions">
-            <button class="btn-outline" type="button">Ver perfil</button>
-            <button class="btn-primary" type="button">Entrar em contato</button>
+          <div class="timeline-item done">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Técnico aceitou</h4>
+              <p class="muted">22/02/2026 • 12:05</p>
+              <p>João Silva aceitou o chamado e iniciou o atendimento.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item current">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Em andamento</h4>
+              <p class="muted">Hoje • 14:20</p>
+              <p>Atendimento em progresso.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot"></div>
+            <div class="timeline-content">
+              <h4>Finalizado</h4>
+              <p class="muted">Aguardando</p>
+              <p>Após finalização você poderá avaliar o atendimento.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- HISTÓRICO -->
+      <section class="detail-card">
+
+        <div class="section-title">
+          <h3>Atualizações</h3>
+          <p class="muted">Registro das últimas atividades do atendimento.</p>
+        </div>
+
+        <div class="updates" id="updatesContainer">
+
+          <div class="update-row">
+
+            <div class="update-badge">HOJE</div>
+
+            <div class="update-card">
+              <div class="update-top">
+                <strong>Status atualizado</strong>
+                <span class="muted">14:20</span>
+              </div>
+
+              <p>O técnico iniciou o atendimento e confirmou análise do aparelho.</p>
+            </div>
+
           </div>
 
         </div>
 
         <div class="security-note">
-          <strong>Segurança:</strong>
-          não compartilhe endereço completo por aqui.
+          <strong>Segurança:</strong> evite compartilhar endereço completo e dados sensíveis por mensagens.
         </div>
 
       </section>
@@ -162,29 +178,32 @@
       <section class="detail-card">
 
         <div class="section-title">
-          <h3>Ações</h3>
-          <p class="muted">
-            Use essas ações com responsabilidade.
-          </p>
+          <h3>Ações rápidas</h3>
         </div>
 
         <div class="action-row">
-          <a href="avaliar.html" class="btn-primary">Avaliar atendimento</a>
+
+          <a href="#" class="btn-outline">
+            Ver detalhes
+          </a>
+
           <button id="btnCancelarChamado" class="btn-danger" type="button">
             Cancelar chamado
           </button>
-        </div>
 
-        <p class="small-note">
-          Cancelar será controlado por regras no sistema final.
-        </p>
+          <a href="#" class="btn-primary">
+            Avaliar atendimento
+          </a>
+
+        </div>
 
       </section>
 
     </main>
   </div>
 
-  <script src="js/detalhe-chamado-cliente.js"></script>
+  <!-- JS da página -->
+  <script src="js/acompanhar-chamado.js"></script>
 
 </body>
 </html>

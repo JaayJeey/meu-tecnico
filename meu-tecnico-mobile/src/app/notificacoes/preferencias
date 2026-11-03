@@ -1,0 +1,269 @@
+
+import { useState } from 'react';
+import { useRouter } from 'expo-router';
+import {
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+
+type Preferencias = {
+  chamados: boolean;
+  atualizacoes: boolean;
+  mensagens: boolean;
+  avisos: boolean;
+};
+
+type OpcaoPreferencia = {
+  chave: keyof Preferencias;
+  titulo: string;
+  descricao: string;
+};
+
+const OPCOES: OpcaoPreferencia[] = [
+  {
+    chave: 'chamados',
+    titulo: 'Chamados',
+    descricao: 'Receba alertas sobre a abertura e conclusão de chamados.',
+  },
+  {
+    chave: 'atualizacoes',
+    titulo: 'Atualizações de status',
+    descricao: 'Saiba quando o andamento de um chamado for atualizado.',
+  },
+  {
+    chave: 'mensagens',
+    titulo: 'Mensagens',
+    descricao: 'Receba avisos quando houver novas mensagens de suporte.',
+  },
+  {
+    chave: 'avisos',
+    titulo: 'Avisos do sistema',
+    descricao: 'Receba comunicados importantes sobre o aplicativo.',
+  },
+];
+
+export default function PreferenciasNotificacoesScreen() {
+  const router = useRouter();
+
+  const [preferencias, setPreferencias] = useState<Preferencias>({
+    chamados: true,
+    atualizacoes: true,
+    mensagens: true,
+    avisos: false,
+  });
+
+  function alternarPreferencia(chave: keyof Preferencias) {
+    setPreferencias((atuais) => ({
+      ...atuais,
+      [chave]: !atuais[chave],
+    }));
+  }
+
+  function salvarPreferencias() {
+    Alert.alert(
+      'Preferências validadas',
+      'Suas escolhas estão selecionadas nesta tela. Para salvá-las permanentemente, será necessário integrar o aplicativo a um serviço de armazenamento.',
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="light" />
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => router.back()}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+        >
+          <Text style={styles.backButtonText}>‹ Voltar</Text>
+        </TouchableOpacity>
+
+        <View style={styles.header}>
+          <Text style={styles.eyebrow}>PERSONALIZAÇÃO</Text>
+          <Text style={styles.title}>Notificações</Text>
+          <Text style={styles.subtitle}>
+            Escolha os tipos de alerta que deseja receber no Meu Técnico.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>Suas preferências</Text>
+          <Text style={styles.infoDescription}>
+            Ative ou desative cada categoria conforme sua necessidade.
+          </Text>
+        </View>
+
+        <View style={styles.optionsCard}>
+          {OPCOES.map((opcao, indice) => (
+            <View key={opcao.chave}>
+              <View style={styles.optionRow}>
+                <View style={styles.optionContent}>
+                  <Text style={styles.optionTitle}>{opcao.titulo}</Text>
+                  <Text style={styles.optionDescription}>
+                    {opcao.descricao}
+                  </Text>
+                </View>
+
+                <Switch
+                  value={preferencias[opcao.chave]}
+                  onValueChange={() => alternarPreferencia(opcao.chave)}
+                  trackColor={{
+                    false: '#40536C',
+                    true: '#A85A12',
+                  }}
+                  thumbColor={
+                    preferencias[opcao.chave] ? '#FF8500' : '#D6DCE5'
+                  }
+                  accessibilityLabel={opcao.titulo}
+                />
+              </View>
+
+              {indice < OPCOES.length - 1 && (
+                <View style={styles.divider} />
+              )}
+            </View>
+          ))}
+        </View>
+
+        <TouchableOpacity
+          style={styles.saveButton}
+          onPress={salvarPreferencias}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+        >
+          <Text style={styles.saveButtonText}>Salvar preferências</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.footerText}>
+          As opções ainda não são persistidas e não controlam notificações
+          reais. Isso será conectado ao backend posteriormente.
+        </Text>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0F1B2D',
+  },
+  scrollContent: {
+    paddingHorizontal: 22,
+    paddingTop: 16,
+    paddingBottom: 36,
+  },
+  backButton: {
+    alignSelf: 'flex-start',
+    paddingVertical: 10,
+    paddingRight: 16,
+    marginBottom: 16,
+  },
+  backButtonText: {
+    color: '#FF8500',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  header: {
+    marginBottom: 24,
+  },
+  eyebrow: {
+    color: '#FF8500',
+    fontSize: 12,
+    fontWeight: 'bold',
+    letterSpacing: 1.5,
+    marginBottom: 10,
+  },
+  title: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+  subtitle: {
+    color: '#B8C4D6',
+    fontSize: 14,
+    lineHeight: 22,
+    marginTop: 10,
+  },
+  infoCard: {
+    backgroundColor: '#263D59',
+    borderLeftWidth: 3,
+    borderLeftColor: '#FF8500',
+    borderRadius: 10,
+    padding: 16,
+    marginBottom: 20,
+  },
+  infoTitle: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: 'bold',
+    marginBottom: 6,
+  },
+  infoDescription: {
+    color: '#B8C4D6',
+    fontSize: 12,
+    lineHeight: 19,
+  },
+  optionsCard: {
+    backgroundColor: '#1D3049',
+    borderWidth: 1,
+    borderColor: '#344761',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+  },
+  optionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 18,
+    gap: 12,
+  },
+  optionContent: {
+    flex: 1,
+  },
+  optionTitle: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+  optionDescription: {
+    color: '#B8C4D6',
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#344761',
+  },
+  saveButton: {
+    backgroundColor: '#FF8500',
+    borderRadius: 11,
+    alignItems: 'center',
+    paddingVertical: 15,
+    marginTop: 24,
+  },
+  saveButtonText: {
+    color: '#0F1B2D',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  footerText: {
+    color: '#8795A8',
+    fontSize: 11,
+    lineHeight: 18,
+    textAlign: 'center',
+    marginTop: 18,
+  },
+});

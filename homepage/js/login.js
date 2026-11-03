@@ -1,67 +1,68 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("loginForm");
 
-    inicializarLogin();
+    if (!form) return;
 
-});
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
 
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const senha = document.getElementById("senha").value;
+        const msg = document.getElementById("mensagemLogin");
 
-function inicializarLogin(){
-
-    const formulario = document.getElementById("loginForm");
-
-    if(!formulario){
-        return;
-    }
-
-    formulario.addEventListener("submit", function(event){
-
-        event.preventDefault();
-
-        const email = document.getElementById("email").value.trim();
-        const senha = document.getElementById("senha").value.trim();
-        const mensagem = document.getElementById("mensagemLogin");
-
-        let usuarios = JSON.parse(localStorage.getItem("usuarios"));
-
-        if(!Array.isArray(usuarios)){
-            usuarios = [];
-        }
-
-        const usuarioEncontrado = usuarios.find(usuario =>
-            usuario.email === email && usuario.senha === senha
-        );
-
-        if(!usuarioEncontrado){
-
-            mensagem.textContent = "E-mail ou senha incorretos.";
-            mensagem.style.color = "red";
+        if (!email || !senha) {
+            msg.innerText = "Preencha e-mail e senha.";
+            msg.style.color = "red";
             return;
-
         }
 
-        const sessao = {
-            id: usuarioEncontrado.id,
-            nome: usuarioEncontrado.nome,
-            tipo: usuarioEncontrado.tipo
-        };
+        fetch("../api/login.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: "email=" + encodeURIComponent(email) + "&senha=" + encodeURIComponent(senha)
+        })
+        .then(response => response.text())
+        .then(texto => {
+            let data;
 
-        localStorage.setItem("sessao", JSON.stringify(sessao));
-
-        mensagem.textContent = "Login realizado com sucesso!";
-        mensagem.style.color = "green";
-
-        setTimeout(() => {
-
-            if(usuarioEncontrado.tipo === "cliente"){
-                window.location.href = "dashboard-cliente.html";
+            try {
+                data = JSON.parse(texto);
+            } catch {
+                console.error("Resposta inválida:", texto);
+                msg.innerText = "Erro no servidor.";
+                msg.style.color = "red";
+                return;
             }
 
-            if(usuarioEncontrado.tipo === "tecnico"){
-                window.location.href = "dashboard-tecnico.html";
+            if (!data.sucesso) {
+                msg.innerText = "E-mail ou senha incorretos.";
+                msg.style.color = "red";
+                return;
             }
 
-        }, 800);
+            localStorage.setItem("sessao", JSON.stringify({
+                id: data.id,
+                nome: data.nome,
+                tipo: data.tipo
+            }));
 
+            msg.innerText = "Login realizado com sucesso.";
+            msg.style.color = "green";
+
+            setTimeout(() => {
+                if (data.tipo === "cliente") {
+                    window.location.href = "dashboard-cliente.html";
+                } else {
+                    window.location.href = "dashboard-tecnico.html";
+                }
+            }, 800);
+        })
+        .catch(error => {
+            console.error("Erro:", error);
+            msg.innerText = "Erro ao conectar com o servidor.";
+            msg.style.color = "red";
+        });
     });
-
-}
+});

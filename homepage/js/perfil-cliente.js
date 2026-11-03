@@ -1,99 +1,166 @@
 document.addEventListener("DOMContentLoaded", () => {
-
     verificarSessaoCliente();
     carregarNomeUsuario();
+    inicializarLogout();
     carregarPerfilCliente();
-    inicializarFormulario();
-
+    inicializarFormularioPerfil();
 });
 
-
-function verificarSessaoCliente(){
-
+function verificarSessaoCliente() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
 
-    if(!sessao){
+    if (!sessao) {
         window.location.href = "login.html";
         return;
     }
 
-    if(sessao.tipo !== "cliente"){
+    if (sessao.tipo !== "cliente") {
         window.location.href = "login.html";
     }
-
 }
 
-
-function carregarNomeUsuario(){
-
+function carregarNomeUsuario() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
     const userName = document.getElementById("userName");
 
-    if(sessao && userName){
+    if (sessao && userName) {
         userName.textContent = `Olá, ${sessao.nome}`;
     }
-
 }
 
+function inicializarLogout() {
+    const logoutBtn = document.querySelector(".logout-btn");
 
-function carregarPerfilCliente(){
+    if (!logoutBtn) return;
 
+    logoutBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("sessao");
+        window.location.href = "login.html";
+    });
+}
+
+async function carregarPerfilCliente() {
     const sessao = JSON.parse(localStorage.getItem("sessao"));
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    if (!sessao) return;
 
-    const usuario = usuarios.find(u => u.id === sessao.id);
+    const dados = new URLSearchParams();
+    dados.append("cliente_id", sessao.id);
 
-    if(!usuario){
-        return;
-    }
+    try {
+        const resposta = await fetch("../api/buscar-perfil-cliente.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: dados.toString()
+        });
 
-    document.getElementById("nome").value = usuario.nome || "";
-    document.getElementById("email").value = usuario.email || "";
-    document.getElementById("telefone").value = usuario.telefone || "";
-    document.getElementById("cpf").value = usuario.cpf || "";
-    document.getElementById("nascimento").value = usuario.nascimento || "";
-    document.getElementById("contato").value = usuario.contato || "";
-    document.getElementById("cidade").value = usuario.cidade || "";
-    document.getElementById("bairro").value = usuario.bairro || "";
+        const texto = await resposta.text();
+        console.log("Resposta perfil cliente:", texto);
 
-}
-
-
-function inicializarFormulario(){
-
-    const formulario = document.querySelector(".profile-form");
-
-    if(!formulario){
-        return;
-    }
-
-    formulario.addEventListener("submit", function(event){
-
-        event.preventDefault();
-
-        const sessao = JSON.parse(localStorage.getItem("sessao"));
-        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-
-        const usuarioIndex = usuarios.findIndex(u => u.id === sessao.id);
-
-        if(usuarioIndex === -1){
-            alert("Usuário não encontrado.");
+        let resultado;
+        try {
+            resultado = JSON.parse(texto);
+        } catch {
+            alert("Resposta inválida do servidor.");
             return;
         }
 
-        usuarios[usuarioIndex].nome = document.getElementById("nome").value.trim();
-        usuarios[usuarioIndex].email = document.getElementById("email").value.trim();
-        usuarios[usuarioIndex].telefone = document.getElementById("telefone").value.trim();
-        usuarios[usuarioIndex].cpf = document.getElementById("cpf").value.trim();
-        usuarios[usuarioIndex].nascimento = document.getElementById("nascimento").value;
-        usuarios[usuarioIndex].contato = document.getElementById("contato").value;
-        usuarios[usuarioIndex].cidade = document.getElementById("cidade").value.trim();
-        usuarios[usuarioIndex].bairro = document.getElementById("bairro").value.trim();
+        if (!resultado.sucesso) {
+            alert(resultado.mensagem || "Não foi possível carregar o perfil.");
+            return;
+        }
 
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        preencherFormulario(resultado.cliente);
 
-        alert("Perfil atualizado com sucesso!");
+    } catch (erro) {
+        console.error("Erro ao carregar perfil:", erro);
+        alert("Erro na conexão com o servidor.");
+    }
+}
 
+function preencherFormulario(cliente) {
+    setValor("nome", cliente.nome);
+    setValor("cpf", cliente.cpf);
+    setValor("nascimento", cliente.nascimento);
+    setValor("telefone", cliente.telefone);
+    setValor("email", cliente.email);
+}
+
+function inicializarFormularioPerfil() {
+    const form = document.getElementById("formPerfilCliente");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const sessao = JSON.parse(localStorage.getItem("sessao"));
+
+        const nome = getValor("nome");
+        const cpf = getValor("cpf");
+        const nascimento = getValor("nascimento");
+        const telefone = getValor("telefone");
+        const email = getValor("email");
+
+        if (!nome || !cpf || !nascimento || !telefone || !email) {
+            alert("Preencha todos os campos obrigatórios.");
+            return;
+        }
+
+        const dados = new URLSearchParams();
+        dados.append("id", sessao.id);
+        dados.append("nome", nome);
+        dados.append("cpf", cpf);
+        dados.append("nascimento", nascimento);
+        dados.append("telefone", telefone);
+        dados.append("email", email);
+
+        try {
+            const resposta = await fetch("../api/atualizar-perfil-cliente.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: dados.toString()
+            });
+
+            const texto = await resposta.text();
+            console.log("Resposta atualizar perfil:", texto);
+
+            let resultado;
+            try {
+                resultado = JSON.parse(texto);
+            } catch {
+                alert("Resposta inválida do servidor.");
+                return;
+            }
+
+            if (!resultado.sucesso) {
+                alert(resultado.mensagem || "Não foi possível atualizar o perfil.");
+                return;
+            }
+
+            const sessaoAtual = JSON.parse(localStorage.getItem("sessao"));
+            sessaoAtual.nome = nome;
+            localStorage.setItem("sessao", JSON.stringify(sessaoAtual));
+
+            alert("Perfil atualizado com sucesso.");
+            window.location.reload();
+
+        } catch (erro) {
+            console.error("Erro ao atualizar perfil:", erro);
+            alert("Erro na conexão com o servidor.");
+        }
     });
+}
 
+function getValor(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+}
+
+function setValor(id, valor) {
+    const el = document.getElementById(id);
+    if (el) el.value = valor || "";
 }

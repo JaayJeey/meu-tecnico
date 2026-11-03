@@ -1,18 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-
     iniciarCadastro();
     mascaraCPF();
     mascaraTelefone();
-
 });
 
-
-function iniciarCadastro(){
-
+function iniciarCadastro() {
     const form = document.getElementById("formCadastro");
 
-    form.addEventListener("submit", function(e){
+    if (!form) return;
 
+    form.addEventListener("submit", function (e) {
         e.preventDefault();
 
         const nome = document.getElementById("nome").value.trim();
@@ -24,77 +21,77 @@ function iniciarCadastro(){
         const confirmarSenha = document.getElementById("confirmarSenha").value;
         const tipoConta = document.getElementById("tipoConta").value;
 
-        if(senha !== confirmarSenha){
+        if (!nome || !cpf || !nascimento || !telefone || !email || !senha || !confirmarSenha || !tipoConta) {
+            alert("Preencha todos os campos obrigatórios.");
+            return;
+        }
+
+        if (senha !== confirmarSenha) {
             alert("As senhas não coincidem.");
             return;
         }
 
-        let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const formData = new FormData();
+        formData.append("nome", nome);
+        formData.append("cpf", cpf);
+        formData.append("nascimento", nascimento);
+        formData.append("telefone", telefone);
+        formData.append("email", email);
+        formData.append("senha", senha);
+        formData.append("tipo", tipoConta);
 
-        const emailExiste = usuarios.some(u => u.email === email);
+        fetch("../api/cadastro.php", {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.text())
+        .then(data => {
+            const retorno = data.trim().toLowerCase();
 
-        if(emailExiste){
-            alert("Este e-mail já está cadastrado.");
-            return;
-        }
-
-        const usuario = {
-            nome,
-            cpf,
-            nascimento,
-            telefone,
-            email,
-            senha,
-            tipo: tipoConta
-        };
-
-        usuarios.push(usuario);
-
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
-
-        alert("Cadastro realizado com sucesso.");
-
-        window.location.href = "login.html";
-
+            if (retorno === "sucesso") {
+                alert("Cadastro realizado com sucesso.");
+                window.location.href = "login.html";
+            } else if (retorno === "email_duplicado") {
+                alert("Este e-mail já está cadastrado.");
+            } else {
+                console.log("Retorno do PHP:", data);
+                alert("Erro ao cadastrar usuário.");
+            }
+        })
+        .catch(error => {
+            console.error("Erro:", error);
+            alert("Erro ao conectar com o servidor.");
+        });
     });
-
 }
-
 
 /* máscara de CPF */
-function mascaraCPF(){
-
+function mascaraCPF() {
     const input = document.getElementById("cpf");
+    if (!input) return;
 
-    input.addEventListener("input", function(){
+    input.addEventListener("input", function () {
+        let v = this.value.replace(/\D/g, "");
 
-        let v = this.value.replace(/\D/g,'');
-
-        v = v.replace(/(\d{3})(\d)/,"$1.$2");
-        v = v.replace(/(\d{3})(\d)/,"$1.$2");
-        v = v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 
         this.value = v;
-
     });
-
 }
 
-
 /* máscara telefone */
-function mascaraTelefone(){
-
+function mascaraTelefone() {
     const input = document.getElementById("telefone");
+    if (!input) return;
 
-    input.addEventListener("input", function(){
+    input.addEventListener("input", function () {
+        let v = this.value.replace(/\D/g, "");
 
-        let v = this.value.replace(/\D/g,'');
-
-        v = v.replace(/^(\d{2})(\d)/g,"($1) $2");
-        v = v.replace(/(\d{5})(\d)/,"$1-$2");
+        v = v.replace(/^(\d{2})(\d)/g, "($1) $2");
+        v = v.replace(/(\d{5})(\d)/, "$1-$2");
 
         this.value = v;
-
     });
-
 }
